@@ -1,0 +1,55 @@
+import { colors, globalStyle } from "@/style/global";
+import {
+  Dimensions,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import cooking from "@/assets/images/cooking.png";
+import { router } from "expo-router";
+
+export default function chef() {
+  return (
+    <View style={{ ...globalStyle.containerNormal }}>
+      <Image source={cooking} style={favStyle.favImg} />
+      <Text style={globalStyle.textTitle}>Order from choosen chef</Text>
+      <Text
+        style={{ ...globalStyle.textNormal, textAlign: "center", opacity: 0.6 }}
+      >
+        Get all your loved food in one place, you just place the order we do
+        rest
+      </Text>
+      <View style={{ alignItems: "center", gap: 16 }}>
+        <Pressable
+          onPress={() => router.push("/(public)/delivery")}
+          style={({ pressed }) => [
+            favStyle.btn,
+            {
+              backgroundColor: pressed ? "#ff7f3a" : colors.brandColor,
+            },
+          ]}
+        >
+          <Text style={{ color: "white" }}>Next</Text>
+        </Pressable>
+        <Text style={{ opacity: 0.4 }}>Skip</Text>
+      </View>
+    </View>
+  );
+}
+
+const { width, height } = Dimensions.get("window");
+
+const favStyle = StyleSheet.create({
+  favImg: {
+    width: width * 0.8,
+    height: height * 0.4,
+  },
+  btn: {
+    width: width * 0.8,
+    alignItems: "center",
+    paddingVertical: width * 0.04,
+    borderRadius: 8,
+  },
+});
