@@ -33,7 +33,12 @@ export default function chef() {
         >
           <Text style={{ color: "white" }}>Next</Text>
         </Pressable>
-        <Text style={{ opacity: 0.4 }}>Skip</Text>
+        <Text
+          onPress={() => router.push("/(public)/verify")}
+          style={{ opacity: 0.4 }}
+        >
+          Skip
+        </Text>
       </View>
     </View>
   );

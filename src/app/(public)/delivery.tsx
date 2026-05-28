@@ -23,7 +23,7 @@ export default function delivery() {
       </Text>
       <View style={{ alignItems: "center", gap: 16 }}>
         <Pressable
-          onPress={() => router.push("/(public)/delivery")}
+          onPress={() => router.push("/(public)/verify")}
           style={({ pressed }) => [
             favStyle.btn,
             {
@@ -33,7 +33,12 @@ export default function delivery() {
         >
           <Text style={{ color: "white" }}>Next</Text>
         </Pressable>
-        <Text style={{ opacity: 0.4 }}>Skip</Text>
+        <Text
+          onPress={() => router.push("/(public)/verify")}
+          style={{ opacity: 0.4 }}
+        >
+          Skip
+        </Text>
       </View>
     </View>
   );
