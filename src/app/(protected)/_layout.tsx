@@ -11,7 +11,7 @@ export default function search() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor:colors.brandColor,
-        tabBarStyle:{backgroundColor:"#f8ba90",borderTopColor:"white"}
+        tabBarStyle:{borderTopColor:"#b0b6c0"}
       }}
     >
       <Tabs.Screen
