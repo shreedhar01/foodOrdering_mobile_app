@@ -8,7 +8,7 @@ import bgImg from "@/assets/images/background.png"
 export default function Index() {
   useEffect(()=>{
     setTimeout(()=>{
-      router.replace("/(public)")
+      router.replace("/(protected)")
     },3000)
   },[])
   return (
