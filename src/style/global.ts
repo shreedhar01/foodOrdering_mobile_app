@@ -13,8 +13,8 @@ export const globalStyle = StyleSheet.create({
         justifyContent:"center",
         backgroundColor: "white",
         position: "relative",
-        padding: 32,
-        gap: 32
+        // padding: 32,
+        gap: 28
     },
     textTitle:{
         fontSize:24,
