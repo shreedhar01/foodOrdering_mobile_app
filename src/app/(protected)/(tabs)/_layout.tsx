@@ -57,12 +57,6 @@ export default function search() {
           href:null
         }}
       />
-      <Tabs.Screen
-        name="[tag]"
-        options={{
-          href:null
-        }}
-      />
     </Tabs>
   );
 }

@@ -86,7 +86,8 @@ export default function index() {
   }
 
   if (error) {
-    return <View style={{ flex: 1 }}>
+    return (
+      <View style={{ flex: 1 }}>
         <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 38 }}>
           <Text
             style={{
@@ -148,6 +149,7 @@ export default function index() {
           ))}
         </View>
       </View>
+    );
   }
 
   if (recipies.length === 0) {
@@ -222,7 +224,7 @@ export default function index() {
       <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 38 }}>
         <Text
           style={{
-            fontSize: 24,
+            fontSize: 20,
             fontWeight: "bold",
             textTransform: "capitalize",
           }}
@@ -237,7 +239,13 @@ export default function index() {
           }}
         >
           {(recipies ?? []).map((val: RecipeResponse) => (
-            <View
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: "/(protected)/tag/productInfo",
+                  params: { id: val.id, tag: tagValue },
+                })
+              }
               key={val.id}
               style={{
                 flexDirection: "row",
@@ -278,11 +286,11 @@ export default function index() {
                   <Text
                     style={{ fontWeight: "900", color: "black", fontSize: 20 }}
                   >
-                    {Math.floor(Math.random() * 900) + 100}
+                    {((val.id * 7) % 900) + 100}
                   </Text>
                 </Text>
               </View>
-            </View>
+            </Pressable>
           ))}
         </ScrollView>
       </View>

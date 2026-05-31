@@ -71,7 +71,7 @@ export default function AllCategories() {
             key={idx}
             onPress={() =>
               router.push(
-                `/(protected)/${val.name}`,
+                `/(protected)/tag/${val.name}`,
               )
             }
             style={{
