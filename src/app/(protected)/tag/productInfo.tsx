@@ -1,20 +1,32 @@
+import { colors, globalStyle } from "@/style/global";
 import { RecipeResponse } from "@/validations/getfoodByTags";
+import AntDesign from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useState } from "react";
+import { Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function productInfo() {
   let { id, tag } = useLocalSearchParams();
   const idValue = Array.isArray(id) ? id[0] : id;
   const tagValue = Array.isArray(tag) ? tag[0] : tag;
   const queryClient = useQueryClient();
+  const [orderNumber, setOrderNumber] = useState(1);
+  let isDisabled = orderNumber === 1;
 
-  const recipe = queryClient.getQueryData<RecipeResponse[]>(["food", tag]);
+  const recipe = queryClient.getQueryData<RecipeResponse[]>(["food", tagValue]);
   const data = recipe?.find((r) => r.id === Number(idValue));
+  if (!data) {
+    return (
+      <View>
+        <Text>notexist</Text>
+      </View>
+    );
+  }
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 38 }}>
@@ -31,11 +43,145 @@ export default function productInfo() {
           contentContainerStyle={{
             flexDirection: "row",
             flexWrap: "wrap",
-            gap: 1,
+            gap: 12,
           }}
         >
-          <Text>Heeee</Text>
+          <View
+            style={{
+              backgroundColor: "#f7dac9",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
+              paddingVertical: 16,
+              borderRadius: 16,
+              marginVertical: 12,
+            }}
+          >
+            <Image
+              source={{ uri: data?.image }}
+              style={{
+                height: 200,
+                width: 200,
+                borderRadius: 400,
+              }}
+            />
+          </View>
+
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              width: "100%",
+            }}
+          >
+            <View
+              style={{ flexDirection: "row", alignItems: "baseline", gap: 4 }}
+            >
+              <View style={{ flexDirection: "row" }}>
+                {[1, 2, 3, 4, 5].map((v) => (
+                  <AntDesign
+                    key={v}
+                    name="star"
+                    size={16}
+                    color={v <= data.rating ? colors.brandColor : "gray"}
+                  />
+                ))}
+              </View>
+              <Text>({data.reviewCount})</Text>
+            </View>
+
+            <Text style={{ color: "gary" }}>
+              RS
+              <Text style={{ fontWeight: "900", color: "black", fontSize: 20 }}>
+                {((data.id * 7) % 900) + 100}
+              </Text>
+            </Text>
+          </View>
+
+          <View style={{ width: "100%", gap: 4 }}>
+            <Text style={{ fontSize: 16, fontWeight: "700" }}>Ingredients</Text>
+            <View
+              style={{
+                width: "100%",
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: 2,
+              }}
+            >
+              {data?.ingredients.map((v) => (
+                <View
+                  style={{
+                    backgroundColor: "#f7dac9",
+                    paddingHorizontal: 12,
+                    paddingVertical: 2,
+                    borderRadius: 16,
+                  }}
+                >
+                  <Text style={{}}>{v}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
         </ScrollView>
+      </View>
+
+      <View
+        style={{
+          paddingHorizontal: 24,
+          paddingVertical: 24,
+          backgroundColor: "#f7dac9",
+          borderTopStartRadius: 24,
+          borderTopEndRadius: 24,
+          gap: 32,
+        }}
+      >
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <Text style={{ color: "gary" }}>
+            RS
+            <Text style={{ fontWeight: "900", color: "black", fontSize: 20 }}>
+              {(((data.id * 7) % 900) + 100) * orderNumber}
+            </Text>
+          </Text>
+          <View
+            style={{ flexDirection: "row", gap: 8, alignContent: "center" }}
+          >
+            <Pressable
+              onPress={() => setOrderNumber((v) => v - 1)}
+              disabled={isDisabled}
+              style={{  }}
+            >
+              <Entypo
+                name="circle-with-minus"
+                size={24}
+                color={isDisabled ? "gray" : "black"}
+              />
+            </Pressable>
+            <Text style={{  }}>
+              {orderNumber}
+            </Text>
+            <Pressable
+              onPress={() => setOrderNumber((v) => v + 1)}
+              style={{  }}
+            >
+              <Entypo name="circle-with-plus" size={24} color="black" />
+            </Pressable>
+          </View>
+        </View>
+
+        <Pressable
+          style={{
+            width: "100%",
+            backgroundColor: colors.brandColor,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingVertical: 8,
+            borderRadius: 8,
+          }}
+        >
+          <Text style={{ color: "white", fontSize: 16, fontWeight: "bold" }}>
+            ADD TO CART
+          </Text>
+        </Pressable>
       </View>
 
       <View
