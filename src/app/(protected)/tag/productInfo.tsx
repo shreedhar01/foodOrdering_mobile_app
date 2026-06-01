@@ -127,6 +127,7 @@ export default function productInfo() {
             >
               {data?.ingredients.map((v) => (
                 <View
+                  key={v}
                   style={{
                     backgroundColor: "#f7dac9",
                     paddingHorizontal: 12,
