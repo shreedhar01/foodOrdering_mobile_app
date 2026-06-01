@@ -16,3 +16,10 @@ export type RecipeResponse = {
   reviewCount: number;
   mealType: string[];
 }
+
+export type PaginatedRecipeResponse = {
+  recipes: RecipeResponse[];
+  total: number;
+  skip: number;
+  limit: number;
+};

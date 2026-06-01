@@ -2,6 +2,7 @@ import { colors, globalStyle } from "@/style/global";
 import { Text, View } from "react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import AllCategories from "@/components/home/allCategories";
+import PaginatedRecipes from "@/components/home/paginatedRecipes";
 
 export default function index() {
   return (
@@ -12,7 +13,7 @@ export default function index() {
         paddingTop: 38,
         alignItems: "flex-start",
         justifyContent: "flex-start",
-        // gap: 0,
+        gap: 16,
       }}
     >
       <View>
@@ -24,12 +25,13 @@ export default function index() {
         >
           Delivery To
         </Text>
-        <View style={{ flexDirection: "row",alignItems:"center" }}>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
           <Text style={{ opacity: 0.6, fontSize: 12 }}>Kathmandu, Nepal</Text>
           <MaterialIcons name="arrow-drop-down" size={24} color="black" />
         </View>
       </View>
-      <AllCategories/>
+      <AllCategories />
+      <PaginatedRecipes />
     </View>
   );
 }

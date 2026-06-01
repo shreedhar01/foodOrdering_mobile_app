@@ -34,7 +34,7 @@ export default function AllCategories() {
   ];
 
   return (
-    <View style={{ gap: 8 }}>
+    <View style={{ gap: 4 }}>
       <View
         style={{
           flexDirection: "row",

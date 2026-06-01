@@ -1,11 +1,14 @@
-import { colors, globalStyle } from "@/style/global";
-import { RecipeResponse } from "@/validations/getfoodByTags";
+import { colors } from "@/style/global";
+import {
+  PaginatedRecipeResponse,
+  RecipeResponse,
+} from "@/validations/getfoodByTags";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useQueryClient } from "@tanstack/react-query";
+import { InfiniteData, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
@@ -18,8 +21,22 @@ export default function productInfo() {
   const [orderNumber, setOrderNumber] = useState(1);
   let isDisabled = orderNumber === 1;
 
-  const recipe = queryClient.getQueryData<RecipeResponse[]>(["food", tagValue]);
-  const data = recipe?.find((r) => r.id === Number(idValue));
+  let data: RecipeResponse | undefined;
+  if (tagValue) {
+    const recipe = queryClient.getQueryData<RecipeResponse[]>([
+      "food",
+      tagValue,
+    ]);
+    data = recipe?.find((r) => r.id === Number(idValue));
+  } else {
+    const recipe = queryClient.getQueryData<
+      InfiniteData<PaginatedRecipeResponse>
+    >(["infinite-recipe"]);
+    data = recipe?.pages
+      .flatMap((page) => page.recipes)
+      .find((r) => r.id === Number(id));
+  }
+
   if (!data) {
     return (
       <View>
@@ -148,7 +165,7 @@ export default function productInfo() {
             <Pressable
               onPress={() => setOrderNumber((v) => v - 1)}
               disabled={isDisabled}
-              style={{  }}
+              style={{}}
             >
               <Entypo
                 name="circle-with-minus"
@@ -156,13 +173,8 @@ export default function productInfo() {
                 color={isDisabled ? "gray" : "black"}
               />
             </Pressable>
-            <Text style={{  }}>
-              {orderNumber}
-            </Text>
-            <Pressable
-              onPress={() => setOrderNumber((v) => v + 1)}
-              style={{  }}
-            >
+            <Text style={{}}>{orderNumber}</Text>
+            <Pressable onPress={() => setOrderNumber((v) => v + 1)} style={{}}>
               <Entypo name="circle-with-plus" size={24} color="black" />
             </Pressable>
           </View>
