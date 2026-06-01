@@ -34,9 +34,9 @@ export default function search() {
         }}
       />
       <Tabs.Screen
-        name="order"
+        name="cart"
         options={{
-          title: "Order",
+          title: "Cart",
           tabBarIcon: ({ color, size }) => (
             <FontAwesome5 name="box-open" size={size} color={color} />
           ),

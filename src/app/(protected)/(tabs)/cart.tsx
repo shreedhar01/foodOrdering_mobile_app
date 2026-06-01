@@ -13,7 +13,7 @@ export default function order() {
         gap: 16,
       }}
     >
-      <Text>order</Text>
+      <Text style={{ fontSize: 16, fontWeight: "bold" }}>Cart</Text>
     </View>
   );
 }
