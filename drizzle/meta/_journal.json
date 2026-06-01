@@ -15,6 +15,20 @@
       "when": 1780321984713,
       "tag": "0001_glorious_jubilee",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1780324795111,
+      "tag": "0002_mysterious_living_lightning",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1780326674829,
+      "tag": "0003_aberrant_darwin",
+      "breakpoints": true
     }
   ]
 }

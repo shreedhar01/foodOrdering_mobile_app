@@ -1,8 +1,8 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const food = sqliteTable("food", {
   id: integer().primaryKey({autoIncrement:true}),
-  name: text().notNull(),
+  name: text().notNull().unique(),
   quantity: integer().notNull(),
   price: integer().notNull(),
   img: text().notNull()

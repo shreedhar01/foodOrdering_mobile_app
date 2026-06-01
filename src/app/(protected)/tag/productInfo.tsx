@@ -1,8 +1,10 @@
+import { createOrder } from "@/db/repositeres/cartRepositery";
 import { colors } from "@/style/global";
 import {
   PaginatedRecipeResponse,
   RecipeResponse,
 } from "@/validations/getfoodByTags";
+import { createOrderValidation } from "@/validations/order.validation";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
@@ -11,7 +13,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { InfiniteData, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function productInfo() {
   let { id, tag } = useLocalSearchParams();
@@ -44,6 +46,38 @@ export default function productInfo() {
       </View>
     );
   }
+
+  const handleAddToCart = async () => {
+    try {
+      const isValid = createOrderValidation.safeParse({
+        name: data?.name,
+        price: ((data.id * 7) % 900) + 100,
+        quantity: orderNumber,
+        img: data?.image,
+      });
+      if (!isValid.success) {
+        Alert.alert("Unable to add to cart", "Some field are missing");
+        return;
+      }
+      await createOrder(isValid.data);
+      Alert.alert(
+        "Added to cart",
+        `${orderNumber} ${data.name} is successfully added to cart. `,
+        [
+          {
+            text: "Ok",
+            style: "default",
+          },
+        ],
+        {
+          cancelable: true,
+        },
+      );
+    } catch (error) {
+      Alert.alert("Unable to add to cart", JSON.stringify(error));
+    }
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 38 }}>
@@ -182,6 +216,7 @@ export default function productInfo() {
         </View>
 
         <Pressable
+          onPress={handleAddToCart}
           style={{
             width: "100%",
             backgroundColor: colors.brandColor,
