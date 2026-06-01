@@ -13,7 +13,7 @@ export default function search() {
         gap: 16,
       }}
     >
-      <Text>search</Text>
+      <Text>Search</Text>
     </View>
   );
 }
