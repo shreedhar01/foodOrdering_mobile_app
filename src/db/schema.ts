@@ -3,7 +3,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 export const food = sqliteTable("food", {
   id: integer().primaryKey({autoIncrement:true}),
   name: text().notNull(),
-  quantity: text().notNull(),
+  quantity: integer().notNull(),
   price: integer().notNull(),
   img: text().notNull()
 });
