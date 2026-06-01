@@ -28,6 +28,7 @@ export default function PaginatedRecipes() {
       fetchNextPage();
     }
   };
+  const recipes = (data?.pages ?? []).flatMap((page) => page.recipes);
   return (
     <View style={{ gap: 4 }}>
       <Text style={{ fontSize: 16, fontWeight: "bold" }}>Recipes</Text>
@@ -36,9 +37,20 @@ export default function PaginatedRecipes() {
         scrollEventThrottle={400}
         contentContainerStyle={{ gap: 2, paddingBottom: 160 }}
       >
-        {(data?.pages ?? [])
-          .flatMap((page) => page.recipes)
-          .map((val: RecipeResponse) => (
+        {recipes.length === 0 ? (
+          <View
+            style={{
+              width: "100%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Text style={{ fontSize: 32, opacity: 0.4 }}>
+              Data fetching
+            </Text>
+          </View>
+        ) : (
+          recipes.map((val: RecipeResponse) => (
             <Pressable
               onPress={() =>
                 router.push({
@@ -91,7 +103,8 @@ export default function PaginatedRecipes() {
                 </Text>
               </View>
             </Pressable>
-          ))}
+          ))
+        )}
         {isFetchingNextPage && <ActivityIndicator />}
       </ScrollView>
     </View>
