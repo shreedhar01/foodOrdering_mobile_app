@@ -1,0 +1,17 @@
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const food = sqliteTable("food", {
+  id: integer().primaryKey({autoIncrement:true}),
+  name: text().notNull(),
+  quantity: text().notNull(),
+  price: integer().notNull(),
+  img: text().notNull()
+});
+
+export const users = sqliteTable("users", {
+  id: integer().primaryKey(),
+  fullName: text("full_name").notNull(),
+  email: text(),
+  phoneNumber: text("phone_number"),
+  profileImage:text("profile_image").notNull()
+});
