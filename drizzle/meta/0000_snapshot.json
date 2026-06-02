@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "52efcb43-545b-4cce-bf19-50eae73b0d2a",
+  "id": "7d9835fe-499b-44bf-9dce-a337a1546669",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "food": {
@@ -23,7 +23,7 @@
         },
         "quantity": {
           "name": "quantity",
-          "type": "text",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -43,7 +43,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "name_idx": {
+          "name": "name_idx",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},

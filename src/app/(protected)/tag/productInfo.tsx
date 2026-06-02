@@ -256,8 +256,8 @@ export default function productInfo() {
           },
           {
             icon: <FontAwesome5 name="box-open" size={24} color="gray" />,
-            label: "Order",
-            route: "/(protected)/(tabs)/order",
+            label: "Cart",
+            route: "/(protected)/(tabs)/cart",
           },
           {
             icon: <FontAwesome name="user-circle" size={24} color="gray" />,
