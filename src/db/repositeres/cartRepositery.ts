@@ -1,4 +1,7 @@
-import { CreateOrderValidation } from "@/validations/order.validation";
+import {
+  CartItem,
+  CreateOrderValidation,
+} from "@/validations/order.validation";
 import { db } from "..";
 import { food } from "../schema";
 import { eq, sql } from "drizzle-orm";
@@ -16,6 +19,16 @@ export async function createOrder(data: CreateOrderValidation) {
 }
 
 export async function getOrder() {
-  const data = await db.select().from(food);
-  return data;
+  return await db.select().from(food);
+}
+
+export async function editOrder(data: CartItem[]) {
+  return await db.transaction(async (trx) => {
+    for (const item of data) {
+      await trx
+        .update(food)
+        .set({ quantity: item.quantity })
+        .where(eq(food.id, item.id));
+    }
+  });
 }

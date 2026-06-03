@@ -1,13 +1,14 @@
-import { getOrder } from "@/db/repositeres/cartRepositery";
+import { editOrder, getOrder } from "@/db/repositeres/cartRepositery";
 import { colors, globalStyle } from "@/style/global";
 import { CartItem } from "@/validations/order.validation";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useEffect, useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function Cart() {
   const [initialData, setInitialData] = useState<CartItem[]>([]);
   const [data, setData] = useState<CartItem[]>([]);
+  const [shouldFetch, setShouldFetch] = useState(true)
 
   const isDataUnchanged = JSON.stringify(data) === JSON.stringify(initialData);
   const totalCost = data.reduce((accumulator, currentValue) => {
@@ -15,18 +16,36 @@ export default function Cart() {
   }, 0);
 
   useEffect(() => {
+    if(!shouldFetch) return
     const fetchData = async () => {
       const fetchData = await getOrder();
       setData(fetchData);
       setInitialData(fetchData);
+      setShouldFetch(false)
     };
     fetchData();
-  }, []);
+  }, [shouldFetch]);
 
   const handleSaveCart = async () => {
     if (isDataUnchanged) return;
-    const updatedData = data.filter((v, i) => v !== initialData[i]);
-    console.log("update Data :: ", JSON.stringify(updatedData));
+    try {
+      const updatedData = data.filter((v, i) => v !== initialData[i]);
+      await editOrder(updatedData);
+      setShouldFetch(true)
+      Alert.alert(
+        "Success",
+        "Cart changes save successfully",
+        [{ text: "Ok", style: "default" }],
+        { cancelable: true },
+      );
+    } catch (error) {
+      Alert.alert(
+        "Error",
+        "Unable to save your cart changes",
+        [{ text: "Ok", style: "default" }],
+        { cancelable: true },
+      );
+    }
   };
 
   return (
