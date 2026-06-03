@@ -11,3 +11,5 @@ export const createOrderValidation = z.object({
 });
 
 export type CreateOrderValidation = z.infer<typeof createOrderValidation>;
+
+export type CartItem = CreateOrderValidation & {id:number}

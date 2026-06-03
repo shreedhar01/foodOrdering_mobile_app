@@ -16,7 +16,7 @@ import {
   View,
 } from "react-native";
 
-export default function search() {
+export default function Search() {
   const [value, setValue] = useState("");
   const [stableValue, setStableValue] = useState("");
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =

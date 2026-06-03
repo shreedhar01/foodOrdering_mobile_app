@@ -141,7 +141,7 @@ export default function productInfo() {
               <Text>({data.reviewCount})</Text>
             </View>
 
-            <Text style={{ color: "gary" }}>
+            <Text style={{ color: "gray" }}>
               RS
               <Text style={{ fontWeight: "900", color: "black", fontSize: 20 }}>
                 {((data.id * 7) % 900) + 100}
@@ -188,7 +188,7 @@ export default function productInfo() {
         }}
       >
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <Text style={{ color: "gary" }}>
+          <Text style={{ color: "gray" }}>
             RS
             <Text style={{ fontWeight: "900", color: "black", fontSize: 20 }}>
               {(((data.id * 7) % 900) + 100) * orderNumber}
