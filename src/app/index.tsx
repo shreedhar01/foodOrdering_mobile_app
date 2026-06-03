@@ -9,7 +9,7 @@ export default function Index() {
   useEffect(() => {
     setTimeout(() => {
       // router.replace("/(public)")
-      router.replace("/(protected)/(tabs)");
+      router.replace("/(protected)");
     }, 3000);
   }, []);
   return (
