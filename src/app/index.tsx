@@ -2,8 +2,7 @@ import { globalStyle } from "@/style/global";
 import { router } from "expo-router";
 import { useEffect } from "react";
 import { Dimensions, Image, StyleSheet, View } from "react-native";
-import logo from "@/assets/images/logo.png";
-import bgImg from "@/assets/images/background.png";
+import { logo_img, background_img } from "@/assets/images";
 
 export default function Index() {
   useEffect(() => {
@@ -16,8 +15,8 @@ export default function Index() {
     <View
       style={{ ...globalStyle.containerNormal, backgroundColor: "#f8f9f6" }}
     >
-      <Image source={logo} style={logoStyle.main} />
-      <Image source={bgImg} style={logoStyle.bgImage} />
+      <Image source={logo_img} style={logoStyle.main} />
+      <Image source={background_img} style={logoStyle.bgImage} />
     </View>
   );
 }

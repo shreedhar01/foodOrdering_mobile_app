@@ -7,13 +7,13 @@ import {
   Text,
   View,
 } from "react-native";
-import deliveryImg from "@/assets/images/delivering.png";
+import { delivering_img } from "@/assets/images";
 import { router } from "expo-router";
 
 export default function delivery() {
   return (
     <View style={{ ...globalStyle.containerNormal }}>
-      <Image source={deliveryImg} style={favStyle.favImg} />
+      <Image source={delivering_img} style={favStyle.favImg} />
       <Text style={globalStyle.textTitle}>Free delivery offers</Text>
       <Text
         style={{ ...globalStyle.textNormal, textAlign: "center", opacity: 0.6 }}

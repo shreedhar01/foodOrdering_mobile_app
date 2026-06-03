@@ -7,13 +7,13 @@ import {
   Text,
   View,
 } from "react-native";
-import foodCrown from "@/assets/images/foodCrown.png";
+import { foodCrown_img } from "@/assets/images";
 import { router } from "expo-router";
 
 export default function favourite() {
   return (
     <View style={{ ...globalStyle.containerNormal }}>
-      <Image source={foodCrown} style={favStyle.favImg} />
+      <Image source={foodCrown_img} style={favStyle.favImg} />
       <Text style={globalStyle.textTitle}>All your favourites</Text>
       <Text
         style={{ ...globalStyle.textNormal, textAlign: "center", opacity: 0.6 }}

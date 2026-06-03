@@ -7,13 +7,13 @@ import {
   Text,
   View,
 } from "react-native";
-import cooking from "@/assets/images/cooking.png";
+import { cooking_img } from "@/assets/images";
 import { router } from "expo-router";
 
 export default function chef() {
   return (
     <View style={{ ...globalStyle.containerNormal }}>
-      <Image source={cooking} style={favStyle.favImg} />
+      <Image source={cooking_img} style={favStyle.favImg} />
       <Text style={globalStyle.textTitle}>Order from choosen chef</Text>
       <Text
         style={{ ...globalStyle.textNormal, textAlign: "center", opacity: 0.6 }}
