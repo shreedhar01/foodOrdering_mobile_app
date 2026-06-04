@@ -57,7 +57,7 @@ export default function index() {
 
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
-      allowsEditing: true,
+      // allowsEditing: true,
     });
     console.log(result);
     if (!result.canceled) {
