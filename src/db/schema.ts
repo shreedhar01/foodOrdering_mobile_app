@@ -13,7 +13,7 @@ export const food = sqliteTable("food", {
 export const users = sqliteTable("users", {
   id: integer().primaryKey(),
   fullName: text("full_name").notNull(),
-  email: text(),
+  email: text().unique(),
   phoneNumber: text("phone_number"),
   profileImage:text("profile_image").notNull()
 });
