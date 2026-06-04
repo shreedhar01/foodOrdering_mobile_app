@@ -4,6 +4,7 @@ import React from "react";
 import LocationProvider from "./Location.provider";
 import UserProvider from "./User.provider";
 import NotificationProvider from "./Notification.provider";
+import AuthProvider from "./Auth.provider";
 
 export default function RootProvider({
   children,
@@ -11,14 +12,16 @@ export default function RootProvider({
   children: React.ReactNode;
 }) {
   return (
-    <NotificationProvider>
-      <DatabaseProvider>
-        <LocationProvider>
-          <UserProvider>
-            <QueryProvider>{children}</QueryProvider>
-          </UserProvider>
-        </LocationProvider>
-      </DatabaseProvider>
-    </NotificationProvider>
+    <AuthProvider>
+      <NotificationProvider>
+        <DatabaseProvider>
+          <LocationProvider>
+            <UserProvider>
+              <QueryProvider>{children}</QueryProvider>
+            </UserProvider>
+          </LocationProvider>
+        </DatabaseProvider>
+      </NotificationProvider>
+    </AuthProvider>
   );
 }

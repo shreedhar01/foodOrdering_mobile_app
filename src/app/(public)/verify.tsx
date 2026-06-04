@@ -1,7 +1,10 @@
+import { useAuth } from "@/providers/Auth.provider";
 import { useNotification } from "@/providers/Notification.provider";
 import { colors, globalStyle } from "@/style/global";
-import { useRef, useState } from "react";
+import { router } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Dimensions,
   Pressable,
   StyleSheet,
@@ -14,11 +17,25 @@ import {
 export default function verify() {
   const [otp, setOtp] = useState(["", "", "", ""]);
   const { setIsNotify, trueOtp } = useNotification();
+  const { authData, setAuthData } = useAuth();
 
   const otpRef = useRef<Array<TextInput | null>>([]);
 
+  useEffect(() => {
+    if (!authData || !trueOtp) return;
+    if (authData !== trueOtp) return;
+    router.replace("/(protected)");
+  }, [authData, trueOtp]);
+
   const handlePress = () => {
-    console.log(otp.join("")===trueOtp);
+    if (otp.join("") !== trueOtp) {
+      Alert.alert(
+        "Incorrect otp",
+        "Check notification and provide correct notification",
+      );
+      return;
+    }
+    setAuthData(trueOtp);
   };
 
   const handleOtpChange = (val: string, idx: number) => {
@@ -50,15 +67,36 @@ export default function verify() {
         <Text style={{ ...globalStyle.textTitle, color: "white" }}>
           Verification
         </Text>
-        <Text style={{ ...globalStyle.textNormal, color: "white" }}>
-          Code is sent in your notification
+        <Text
+          style={{
+            ...globalStyle.textNormal,
+            color: "white",
+            paddingHorizontal: 38,
+            textAlign: "center",
+          }}
+        >
+          Press Get Code for Code sent in your notification
         </Text>
       </View>
       <View style={verifyStyle.bottomContainer}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between",alignContent:"flex-end" }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignContent: "flex-end",
+          }}
+        >
           <Text>CODE</Text>
           <Pressable onPress={() => setIsNotify(true)}>
-            <Text style={{color:"blue",textDecorationLine:"underline",fontSize:10}}>Get Code</Text>
+            <Text
+              style={{
+                color: "blue",
+                textDecorationLine: "underline",
+                fontSize: 10,
+              }}
+            >
+              Get Code
+            </Text>
           </Pressable>
         </View>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>

@@ -3,12 +3,18 @@ import { router } from "expo-router";
 import { useEffect } from "react";
 import { Dimensions, Image, StyleSheet, View } from "react-native";
 import { logo_img, background_img } from "@/assets/images";
+import { useAuth } from "@/providers/Auth.provider";
 
 export default function Index() {
+  const { authData } = useAuth();
   useEffect(() => {
     setTimeout(() => {
-      router.replace("/(public)")
-      // router.replace("/(protected)");
+      if (authData) {
+        // console.log("authData",authData)
+        router.replace("/(protected)");
+      } else {
+        router.replace("/(public)");
+      }
     }, 3000);
   }, []);
   return (
