@@ -1,22 +1,25 @@
 import { globalStyle } from "@/style/global";
 import { router } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Dimensions, Image, StyleSheet, View } from "react-native";
 import { logo_img, background_img } from "@/assets/images";
 import { useAuth } from "@/providers/Auth.provider";
 
 export default function Index() {
-  const { authData } = useAuth();
+  const { isLoading, authData } = useAuth();
+  const hasNavigated = useRef(false);
   useEffect(() => {
+    if (isLoading) return;
+    if (hasNavigated.current) return;
+    hasNavigated.current = true;
     setTimeout(() => {
       if (authData) {
-        // console.log("authData",authData)
         router.replace("/(protected)");
       } else {
         router.replace("/(public)");
       }
     }, 3000);
-  }, []);
+  }, [authData, isLoading]);
   return (
     <View
       style={{ ...globalStyle.containerNormal, backgroundColor: "#f8f9f6" }}

@@ -13,6 +13,7 @@ import * as ExpoLocation from "expo-location";
 type InitialData = {
   location: ExpoLocation.LocationObject | null;
   setAccessLocation: Dispatch<SetStateAction<boolean>>;
+  isLoading:boolean
 };
 
 const LocationContext = createContext<InitialData | null>(null);
@@ -35,6 +36,7 @@ export default function LocationProvider({
     null,
   );
   const [accessLocation, setAccessLocation] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!accessLocation) return;
@@ -49,12 +51,13 @@ export default function LocationProvider({
       const location = await ExpoLocation.getCurrentPositionAsync({});
       setLocation(location);
       setAccessLocation(false)
+      setIsLoading(false)
     };
     getCurrentLocation();
   }, [accessLocation]);
 
   return (
-    <LocationContext.Provider value={{ location, setAccessLocation }}>
+    <LocationContext.Provider value={{ location, setAccessLocation, isLoading }}>
       {children}
     </LocationContext.Provider>
   );

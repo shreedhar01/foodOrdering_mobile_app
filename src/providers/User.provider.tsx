@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 type InitialData = {
   user: User | null;
+  isLoading: boolean;
 };
 
 const UserContext = createContext<InitialData | null>(null);
@@ -22,6 +23,7 @@ export default function UserProvider({
   children: React.ReactNode;
 }) {
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     async function userDetail() {
       const detail = await getUser();
@@ -32,10 +34,13 @@ export default function UserProvider({
           phoneNumber: detail.phoneNumber ?? "",
         });
       }
+      setIsLoading(false);
     }
     userDetail();
   }, []);
   return (
-    <UserContext.Provider value={{ user }}>{children}</UserContext.Provider>
+    <UserContext.Provider value={{ user, isLoading }}>
+      {children}
+    </UserContext.Provider>
   );
 }
