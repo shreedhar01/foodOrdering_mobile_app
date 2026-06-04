@@ -34,7 +34,7 @@ export default function LocationProvider({
   const [location, setLocation] = useState<ExpoLocation.LocationObject | null>(
     null,
   );
-  const [accessLocation, setAccessLocation] = useState(false);
+  const [accessLocation, setAccessLocation] = useState(true);
 
   useEffect(() => {
     if (!accessLocation) return;
@@ -48,6 +48,7 @@ export default function LocationProvider({
       }
       const location = await ExpoLocation.getCurrentPositionAsync({});
       setLocation(location);
+      setAccessLocation(false)
     };
     getCurrentLocation();
   }, [accessLocation]);

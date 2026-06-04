@@ -2,6 +2,7 @@ import ContextProvider from "@/providers/ContextProvider";
 import { DatabaseProvider } from "@/providers/DatabaseProvider";
 import React from "react";
 import LocationProvider from "./Location.provider";
+import UserProvider from "./User.provider";
 
 export default function RootProvider({
   children,
@@ -12,7 +13,9 @@ export default function RootProvider({
     <>
       <DatabaseProvider>
         <LocationProvider>
-          <ContextProvider>{children}</ContextProvider>
+          <UserProvider>
+            <ContextProvider>{children}</ContextProvider>
+          </UserProvider>
         </LocationProvider>
       </DatabaseProvider>
     </>

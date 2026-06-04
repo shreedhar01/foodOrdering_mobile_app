@@ -59,7 +59,7 @@ export default function index() {
       mediaTypes: ["images"],
       // allowsEditing: true,
     });
-    console.log(result);
+    // console.log(result);
     if (!result.canceled) {
       setImageLocation(result.assets[0].uri);
     }

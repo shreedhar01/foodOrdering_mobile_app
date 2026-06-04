@@ -17,3 +17,5 @@ export const userDetail = z.object({
 });
 
 export type UserDetail = z.infer<typeof userDetail>;
+
+export type User = UserDetail & {id:number}
