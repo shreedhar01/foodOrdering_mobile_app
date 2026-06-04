@@ -7,8 +7,8 @@ import { logo_img, background_img } from "@/assets/images";
 export default function Index() {
   useEffect(() => {
     setTimeout(() => {
-      // router.replace("/(public)")
-      router.replace("/(protected)");
+      router.replace("/(public)")
+      // router.replace("/(protected)");
     }, 3000);
   }, []);
   return (

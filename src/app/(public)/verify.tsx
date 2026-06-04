@@ -1,3 +1,4 @@
+import { useNotification } from "@/providers/Notification.provider";
 import { colors, globalStyle } from "@/style/global";
 import { useRef, useState } from "react";
 import {
@@ -9,24 +10,15 @@ import {
   TextInputKeyPressEvent,
   View,
 } from "react-native";
-// import * as Notifications from 'expo-notifications';
-
-// Notifications.setNotificationHandler({
-//   handleNotification: async () => ({
-//     shouldPlaySound: true,
-//     shouldSetBadge: false,
-//     shouldShowBanner: true,
-//     shouldShowList: true,
-//   }),
-// });
 
 export default function verify() {
   const [otp, setOtp] = useState(["", "", "", ""]);
+  const { setIsNotify, trueOtp } = useNotification();
 
   const otpRef = useRef<Array<TextInput | null>>([]);
 
   const handlePress = () => {
-    console.log({ otp });
+    console.log(otp.join("")===trueOtp);
   };
 
   const handleOtpChange = (val: string, idx: number) => {
@@ -63,7 +55,12 @@ export default function verify() {
         </Text>
       </View>
       <View style={verifyStyle.bottomContainer}>
-        <Text>CODE</Text>
+        <View style={{ flexDirection: "row", justifyContent: "space-between",alignContent:"flex-end" }}>
+          <Text>CODE</Text>
+          <Pressable onPress={() => setIsNotify(true)}>
+            <Text style={{color:"blue",textDecorationLine:"underline",fontSize:10}}>Get Code</Text>
+          </Pressable>
+        </View>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           {otp.map((val, idx) => (
             <TextInput
