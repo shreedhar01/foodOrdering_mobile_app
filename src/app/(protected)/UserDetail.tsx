@@ -6,6 +6,7 @@ import * as ImagePicker from "expo-image-picker";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { createUser } from "@/db/repositeres/user.repositery";
 import { router } from "expo-router";
+import { File, Paths } from "expo-file-system";
 
 export default function index() {
   const [fullName, setFullName] = useState("");
@@ -61,7 +62,11 @@ export default function index() {
     });
     // console.log(result);
     if (!result.canceled) {
-      setImageLocation(result.assets[0].uri);
+      const uri = result.assets[0].uri;
+      const fileName = uri.split("/").pop()!;
+      const dest = new File(Paths.document, fileName);
+      await new File(uri).move(dest);
+      setImageLocation(dest.uri);
     }
   };
 
