@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { router } from "expo-router";
 import { useLocation } from "@/providers/Location.provider";
 import { useUser } from "@/providers/User.provider";
